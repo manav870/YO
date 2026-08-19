@@ -48,7 +48,7 @@ function Hero() {
       <div className="relative mx-auto max-w-6xl px-4 md:px-8">
         <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.25em] text-ink/60 md:text-[11px]">
           <p>A FIELD MANUAL FOR THE UNIVERSAL GREETING</p>
-          <p className="hidden sm:block">EST. 1976 — REV. {new Date().getFullYear()}</p>
+          <p className="hidden sm:block">EST. 2026 — REV. {new Date().getFullYear()}</p>
         </div>
 
         <h1 className="mt-6 whitespace-nowrap font-display text-[clamp(4.5rem,17vw,16rem)] font-extrabold leading-[0.85] tracking-[-0.04em]">

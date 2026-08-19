@@ -75,7 +75,7 @@ export function Footer() {
               <p className="text-paper/40">SPECS</p>
               <p>/JOʊ/ · INTERJECTION</p>
               <p>RANGE: INFINITE</p>
-              <p>EST. 1976</p>
+              <p>EST. 2026</p>
             </div>
           </div>
         </div>

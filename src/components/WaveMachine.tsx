@@ -116,25 +116,25 @@ export default function WaveMachine() {
           </div>
         </Reveal>
 
-        <div className="mt-14 flex flex-col items-center">
+        <div className="mt-8 md:mt-14 flex flex-col items-center">
           {/* the readout */}
-          <div className="flex h-24 items-center justify-center md:h-32">
+          <div className="flex h-16 items-center justify-center md:h-32">
             {burst > 0 && (
               <div key={burst} className="pop-in">
-                <span className="font-display text-7xl font-extrabold tracking-tight md:text-8xl">
+                <span className="font-display text-5xl font-extrabold tracking-tight md:text-8xl">
                   {word}
                 </span>
               </div>
             )}
             {burst === 0 && (
-              <span className="font-mono text-xs tracking-[0.3em] text-ink/40">
+              <span className="font-mono text-[10px] tracking-[0.3em] text-ink/40">
                 AWAITING INPUT_
               </span>
             )}
           </div>
 
           {/* button + particles */}
-          <div className="relative mt-2 flex h-64 w-full items-center justify-center md:h-72">
+          <div className="relative mt-2 flex h-48 w-full items-center justify-center md:h-72">
             {/* particle field */}
             <div className="pointer-events-none absolute inset-x-0 top-[18%] h-0 z-10">
               {particles.map((p) => (
@@ -168,14 +168,14 @@ export default function WaveMachine() {
                 type="button"
                 onClick={push}
                 aria-label="Push the yo button"
-                className="shadow-hard group relative flex h-56 w-56 items-center justify-center rounded-full border-4 border-ink bg-signal text-paper transition-transform duration-100 hover:-translate-y-1 active:translate-x-1 active:translate-y-1 active:shadow-none md:h-64 md:w-64 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
+                className="shadow-hard group relative flex h-40 w-40 items-center justify-center rounded-full border-4 border-ink bg-signal text-paper transition-transform duration-100 hover:-translate-y-1 active:translate-x-1 active:translate-y-1 active:shadow-none md:h-64 md:w-64 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
               >
                 <span className="flex flex-col items-center gap-1">
-                  <span className="font-display text-4xl font-extrabold tracking-tight md:text-5xl">
+                  <span className="font-display text-3xl font-extrabold tracking-tight md:text-5xl">
                     PUSH
                   </span>
-                  <span className="font-mono text-[10px] tracking-[0.3em]">FOR A YO</span>
-                  <span className="mt-2 h-1 w-10 rounded-full bg-paper/70 transition-all duration-300 group-hover:w-20 group-hover:bg-paper" />
+                  <span className="font-mono text-[9px] tracking-[0.3em]">FOR A YO</span>
+                  <span className="mt-2 h-1 w-8 rounded-full bg-paper/70 transition-all duration-300 group-hover:w-16 group-hover:bg-paper" />
                 </span>
               </button>
             </div>
@@ -185,13 +185,13 @@ export default function WaveMachine() {
           <button
             type="button"
             onClick={() => setSoundOn((s) => !s)}
-            className="mt-4 border-b-2 border-ink font-mono text-[11px] tracking-[0.2em] text-ink/70 transition-colors hover:text-signal"
+            className="mt-2 border-b-2 border-ink font-mono text-[10px] tracking-[0.2em] text-ink/70 transition-colors hover:text-signal"
           >
             SOUND: {soundOn ? "ON" : "OFF"} — {soundOn ? "the machine hums" : "the machine is shy"}
           </button>
 
           {/* stat plates */}
-          <div className="mt-12 grid w-full grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="mt-6 grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
             {[
               { k: "YOS SENT (ALL-TIME)", v: count.toLocaleString() },
               { k: "BEST O-RUN", v: best > 0 ? "Y" + "O".repeat(best) : "—" },
@@ -199,17 +199,17 @@ export default function WaveMachine() {
             ].map((s) => (
               <div
                 key={s.k}
-                className="shadow-hard-sm border-2 border-ink bg-cream px-5 py-4 transition-transform duration-200 hover:-translate-y-1"
+                className="shadow-hard-sm border-2 border-ink bg-cream px-4 py-3 transition-transform duration-200 hover:-translate-y-1"
               >
-                <p className="font-mono text-[10px] tracking-[0.2em] text-ink/60">{s.k}</p>
-                <p className="mt-2 font-display text-3xl font-extrabold tracking-tight">
+                <p className="font-mono text-[9px] tracking-[0.2em] text-ink/60">{s.k}</p>
+                <p className="mt-1 font-display text-2xl font-extrabold tracking-tight">
                   {s.v}
                 </p>
               </div>
             ))}
           </div>
 
-          <p className="mt-6 font-mono text-[10px] tracking-[0.2em] text-ink/40">
+          <p className="mt-4 font-mono text-[9px] tracking-[0.2em] text-ink/40">
             * COUNTER IS LOCAL TO THIS BROWSER. THE UNIVERSE KEEPS ITS OWN TALLY.
           </p>
         </div>
