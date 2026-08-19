@@ -42,35 +42,29 @@ function yoBeep(o: number) {
 const COLORS = ["text-signal", "text-cobalt", "text-ink"];
 
 export default function WaveMachine() {
-  const [count, setCount] = useState<number>(() => {
-    try {
-      return Number(window.localStorage.getItem("yo-count") || 0);
-    } catch {
-      return 0;
-    }
-  });
+  const [count, setCount] = useState(0);
   const [best, setBest] = useState(0);
   const [soundOn, setSoundOn] = useState(true);
   const [word, setWord] = useState("YO");
   const [burst, setBurst] = useState(0);
+  const [showWord, setShowWord] = useState(false);
   const [ringKey, setRingKey] = useState(0);
   const [particles, setParticles] = useState<Particle[]>([]);
   const idRef = useRef(0);
+  const wordTimerRef = useRef<number | null>(null);
 
   const push = useCallback(() => {
-    const oLen = 1 + Math.floor(Math.random() * 7);
-    const w = "Y" + "O".repeat(oLen) + (oLen >= 5 ? "!" : "");
-    setWord(w);
-    setBurst((b) => b + 1);
-    setRingKey((k) => k + 1);
-
     const c = count + 1;
     setCount(c);
-    try {
-      window.localStorage.setItem("yo-count", String(c));
-    } catch {
-      /* private mode, still a yo */
-    }
+    const oLen = c >= 275 ? 7 : c >= 185 ? 6 : c >= 100 ? 5 : c >= 45 ? 4 : c >= 20 ? 3 : c >= 9 ? 2 : 1;
+    const w = "Y" + "O".repeat(oLen) + (oLen === 7 ? "!" : "");
+    setWord(w);
+    setBurst((b) => b + 1);
+    setShowWord(true);
+    if (wordTimerRef.current !== null) window.clearTimeout(wordTimerRef.current);
+    wordTimerRef.current = window.setTimeout(() => setShowWord(false), 1200);
+    setRingKey((k) => k + 1);
+
     if (oLen > best) setBest(oLen);
     if (soundOn) yoBeep(oLen);
 
@@ -119,7 +113,7 @@ export default function WaveMachine() {
         <div className="mt-8 md:mt-14 flex flex-col items-center">
           {/* the readout */}
           <div className="flex h-16 items-center justify-center md:h-32">
-            {burst > 0 && (
+            {showWord && burst > 0 && (
               <div key={burst} className="pop-in">
                 <span className="font-display text-5xl font-extrabold tracking-tight md:text-8xl">
                   {word}

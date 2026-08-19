@@ -106,12 +106,19 @@ body {
 @keyframes pop {
   0% {
     transform: scale(0.5) rotate(4deg);
+    opacity: 0;
   }
-  55% {
+  18% {
     transform: scale(1.25) rotate(-3deg);
+    opacity: 1;
+  }
+  68% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
   }
   100% {
-    transform: scale(1) rotate(0deg);
+    transform: scale(0.94) rotate(0deg);
+    opacity: 0;
   }
 }
 @keyframes ring {
@@ -149,7 +156,7 @@ body {
   will-change: transform, opacity;
 }
 .pop-in {
-  animation: pop 0.45s cubic-bezier(0.2, 1.6, 0.3, 1) both;
+  animation: pop 1.2s cubic-bezier(0.2, 1.6, 0.3, 1) both;
 }
 .ring-pulse {
   animation: ring 0.8s ease-out forwards;
