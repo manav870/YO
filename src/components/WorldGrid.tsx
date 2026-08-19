@@ -53,7 +53,7 @@ export default function WorldGrid() {
           that's how all of them were learned.
         </p>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {GREETINGS.map((g, i) => {
             const isSaid = said.has(i);
             const darkCard = i % 5 === 0;
