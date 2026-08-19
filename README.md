@@ -10,6 +10,11 @@
 
 ---
 
+### 🟢 [ACCESS THE LIVE TRANSMISSION](https://yo-pi-ruddy.vercel.app/)
+*(Do not click if you are currently in a serious meeting.)*
+
+---
+
 ## What is this?
 
 This is not a website.  
@@ -24,7 +29,7 @@ That means you are part of it.
 
 ## How to use it
 
-1. Open it.
+1. [Enter the live machine](https://yo-pi-ruddy.vercel.app/).
 2. Look at it.
 3. Feel slightly more casual.
 4. Leave changed, but not in a detectable way.
@@ -93,15 +98,6 @@ YO® is not responsible for:
 The ® stands for “really casual.”
 
 ---
-
-## Final warning
-
-If you leave this page and do not say yo to someone within 24 hours, nothing will happen.
-
-But the Department will know.
-
----
-
 **NO RIGHTS RESERVED. ALL YOS RESERVED.**
 
 Made with one vowel and no meetings.
