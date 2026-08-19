@@ -1,7 +1,1 @@
-node_modules/
-dist/
-.env
-.env.local
-.env.*.local
-*.log
-.DS_Store
+Nothing should be ignored based on the provided file changes. The modification of 'src/components/WorldGrid.tsx' is a source code file and does not require any .gitignore entries.
