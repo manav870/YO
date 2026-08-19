@@ -41,6 +41,18 @@ function yoBeep(o: number) {
 
 const COLORS = ["text-signal", "text-cobalt", "text-ink"];
 
+function randomYoLength() {
+  const roll = Math.random() * 100;
+
+  if (roll < 20) return 1;
+  if (roll < 40) return 2;
+  if (roll < 60) return 3;
+  if (roll < 75) return 4;
+  if (roll < 85) return 5;
+  if (roll < 98) return 6;
+  return 7;
+}
+
 export default function WaveMachine() {
   const [count, setCount] = useState(0);
   const [best, setBest] = useState(0);
@@ -56,7 +68,7 @@ export default function WaveMachine() {
   const push = useCallback(() => {
     const c = count + 1;
     setCount(c);
-    const oLen = c >= 275 ? 7 : c >= 185 ? 6 : c >= 100 ? 5 : c >= 45 ? 4 : c >= 20 ? 3 : c >= 9 ? 2 : 1;
+    const oLen = randomYoLength();
     const w = "Y" + "O".repeat(oLen) + (oLen === 7 ? "!" : "");
     setWord(w);
     setBurst((b) => b + 1);
